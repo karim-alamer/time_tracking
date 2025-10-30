@@ -9,24 +9,28 @@ class UserRepoImp extends IUserRepo {
   UserRepoImp(this.firestore);
   final FirebaseFirestore firestore;
 
-  @override
+  
+@override
   Future<Either<ServerFailures, List<RequestModel>>> fetchUserRequests({
     String? type,
   }) async {
     try {
-      final snapshot = await firestore.collection('requests').get();
+      Query<Map<String, dynamic>> query = firestore.collection('requests');
+      if (type != null && type.isNotEmpty) {
+        String end =
+            type.substring(0, type.length - 1) +
+            String.fromCharCode(type.codeUnitAt(type.length - 1) + 1);
+        query = query
+            .where('type', isGreaterThanOrEqualTo: type)
+            .where('type', isLessThan: end);
+      }
 
-      var requests = snapshot.docs.map((doc) {
+      final snapshot = await query.get();
+
+      final requests = snapshot.docs.map((doc) {
         final data = doc.data();
         return RequestModel.fromJson({'id': doc.id, ...data});
       }).toList();
-
-      if (type != null && type.isNotEmpty) {
-        final searchTerm = type.toLowerCase();
-        requests = requests
-            .where((r) => r.type.toLowerCase().contains(searchTerm))
-            .toList();
-      }
 
       return right(requests);
     } on PlatformException catch (e) {
@@ -43,6 +47,7 @@ class UserRepoImp extends IUserRepo {
       return left(ServerFailures.unexpected(message: e.toString()));
     }
   }
+    
 
   @override
   Future<Option<ServerFailures>> updateRequest({

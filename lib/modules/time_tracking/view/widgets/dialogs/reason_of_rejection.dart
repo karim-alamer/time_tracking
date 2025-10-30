@@ -4,6 +4,8 @@ import 'package:time_tracking/modules/time_tracking/controller/time_tracking_cub
 import 'package:time_tracking/modules/time_tracking/controller/time_tracking_cubit/time_tracking_cubit_state.dart';
 import 'package:time_tracking/utlis/colors.dart';
 
+import '../../../../../utlis/colors.dart';
+
 class ReasonOfRejectionDialog extends StatelessWidget {
   const ReasonOfRejectionDialog({super.key, required this.timeTrackingCubit});
 
@@ -13,7 +15,7 @@ class ReasonOfRejectionDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.WHITE,
       child: Padding(
         padding: const EdgeInsets.all(24.0),
         child: SizedBox(
@@ -35,7 +37,7 @@ class ReasonOfRejectionDialog extends StatelessWidget {
                         padding: const EdgeInsets.all(8),
                         child: const Icon(
                           Icons.block,
-                          color: Colors.black54,
+                          color: AppColors.BLACK,
                           size: 22,
                         ),
                       ),
@@ -87,7 +89,7 @@ class ReasonOfRejectionDialog extends StatelessWidget {
                             context.read<TimeTrackingCubit>().canSubmit()
                             ? AppColors.DIM_GREY
                             : AppColors.GREY,
-                        foregroundColor: Colors.white,
+                        foregroundColor: AppColors.WHITE,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 36,
                           vertical: 14,

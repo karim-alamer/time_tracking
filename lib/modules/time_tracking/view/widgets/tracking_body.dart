@@ -10,6 +10,8 @@ import 'package:time_tracking/modules/time_tracking/view/widgets/status_filter_w
 import 'package:time_tracking/utlis/colors.dart';
 import 'package:time_tracking/utlis/widgets/on_loading_widget.dart';
 
+import '../../../../utlis/colors.dart';
+
 class TrackingBody extends StatelessWidget {
   const TrackingBody({super.key});
 
@@ -103,7 +105,7 @@ class TrackingBody extends StatelessWidget {
                         ),
                       ),
                       filled: true,
-                      fillColor: Colors.white,
+                      fillColor: AppColors.WHITE,
                       contentPadding: const EdgeInsets.symmetric(vertical: 12),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
