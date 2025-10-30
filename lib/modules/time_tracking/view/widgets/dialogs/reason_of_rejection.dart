@@ -35,7 +35,7 @@ class ReasonOfRejectionDialog extends StatelessWidget {
                           shape: BoxShape.circle,
                         ),
                         padding: const EdgeInsets.all(8),
-                        child: const Icon(
+                        child: Icon(
                           Icons.block,
                           color: AppColors.BLACK,
                           size: 22,
