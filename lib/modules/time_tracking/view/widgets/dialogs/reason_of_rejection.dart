@@ -3,9 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:time_tracking/modules/time_tracking/controller/time_tracking_cubit/time_tracking_cubit.dart';
 import 'package:time_tracking/modules/time_tracking/controller/time_tracking_cubit/time_tracking_cubit_state.dart';
 import 'package:time_tracking/utlis/colors.dart';
-
-import '../../../../../utlis/colors.dart';
-
 class ReasonOfRejectionDialog extends StatelessWidget {
   const ReasonOfRejectionDialog({super.key, required this.timeTrackingCubit});
 
