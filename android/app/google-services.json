@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "926091362984",
+    "project_id": "hayacaravan",
+    "storage_bucket": "hayacaravan.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:926091362984:android:8d579aba8e9c139b5b789d",
+        "android_client_info": {
+          "package_name": "com.albarghouti.haya_caravan"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBjmynCd3pVGZtkzrYVYWHePw8aFTC2HyY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:926091362984:android:54b7df863de3e19a5b789d",
+        "android_client_info": {
+          "package_name": "com.example.time_tracking"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBjmynCd3pVGZtkzrYVYWHePw8aFTC2HyY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
