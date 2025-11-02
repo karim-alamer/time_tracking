@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:time_tracking/modules/time_tracking/controller/time_tracking_cubit/time_tracking_cubit.dart';
 import 'package:time_tracking/modules/time_tracking/controller/time_tracking_cubit/time_tracking_cubit_state.dart';
 import 'package:time_tracking/utlis/colors.dart';
+
 class ReasonOfRejectionDialog extends StatelessWidget {
   const ReasonOfRejectionDialog({super.key, required this.timeTrackingCubit});
 
@@ -12,7 +13,7 @@ class ReasonOfRejectionDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      backgroundColor: AppColors.WHITE,
+      backgroundColor: Theme.of(context).cardColor,
       child: Padding(
         padding: const EdgeInsets.all(24.0),
         child: SizedBox(
@@ -28,13 +29,13 @@ class ReasonOfRejectionDialog extends StatelessWidget {
                     children: [
                       Container(
                         decoration: BoxDecoration(
-                          color: AppColors.LIGHT_GREY,
+                          color: Theme.of(context).colorScheme.surfaceVariant,
                           shape: BoxShape.circle,
                         ),
                         padding: const EdgeInsets.all(8),
                         child: Icon(
                           Icons.block,
-                          color: AppColors.BLACK,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                           size: 22,
                         ),
                       ),
@@ -64,7 +65,7 @@ class ReasonOfRejectionDialog extends StatelessWidget {
                     decoration: InputDecoration(
                       hintText: 'Text here',
                       filled: true,
-                      fillColor: AppColors.LIGHT_GREY,
+                      fillColor: Theme.of(context).colorScheme.surfaceVariant,
                       counterText:
                           '${context.read<TimeTrackingCubit>().justificationController.text.length}/500',
                       border: OutlineInputBorder(
@@ -83,9 +84,9 @@ class ReasonOfRejectionDialog extends StatelessWidget {
                       onPressed: () {},
                       style: ElevatedButton.styleFrom(
                         backgroundColor:
-                            context.read<TimeTrackingCubit>().canSubmit()
-                            ? AppColors.DIM_GREY
-                            : AppColors.GREY,
+                            !context.read<TimeTrackingCubit>().canSubmit()
+                            ? Theme.of(context).disabledColor
+                            : Theme.of(context).primaryColor,
                         foregroundColor: AppColors.WHITE,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 36,

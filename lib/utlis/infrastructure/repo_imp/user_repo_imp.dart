@@ -9,8 +9,7 @@ class UserRepoImp extends IUserRepo {
   UserRepoImp(this.firestore);
   final FirebaseFirestore firestore;
 
-  
-@override
+  @override
   Future<Either<ServerFailures, List<RequestModel>>> fetchUserRequests({
     String? type,
   }) async {
@@ -47,7 +46,6 @@ class UserRepoImp extends IUserRepo {
       return left(ServerFailures.unexpected(message: e.toString()));
     }
   }
-    
 
   @override
   Future<Option<ServerFailures>> updateRequest({

@@ -74,10 +74,8 @@ class TimeTrackingCubit extends Cubit<TimeTrackingCubitState> {
         if (isRejected) {
           return RequestStatusDialog(
             onYesPressed: () async {
-              // await showReasonOfRejectionDialog(context).then((_) async {
               Navigator.pop(context);
                 await updateRequest(requestId: requestId!, isAccepted: false, );
-              // });
             },
             onNoPressed: () => Navigator.pop(context, false),
             imageName: 'stop',

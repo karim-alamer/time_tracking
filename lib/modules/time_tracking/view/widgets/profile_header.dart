@@ -10,7 +10,7 @@ class ProfileHeader extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.WHITE,
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
@@ -30,15 +30,15 @@ class ProfileHeader extends StatelessWidget {
                 ),
                 Text(
                   "Marketing",
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyMedium?.copyWith(color: AppColors.DARK_GREY),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
                 ),
                 Text(
                   "Marketing Manager",
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyMedium?.copyWith(color: AppColors.DARK_GREY),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ],
             ),
@@ -46,8 +46,8 @@ class ProfileHeader extends StatelessWidget {
           FilledButton.icon(
             onPressed: () {},
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.GREY,
-              foregroundColor: AppColors.GREY,
+              backgroundColor: Theme.of(context).colorScheme.secondary,
+              foregroundColor: Theme.of(context).colorScheme.onSecondary,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
@@ -56,7 +56,9 @@ class ProfileHeader extends StatelessWidget {
             icon: SvgPicture.asset('assets/icons/check_in_logo.svg'),
             label: Text(
               "Check In",
-              style: Theme.of(context).textTheme.bodyMedium,
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: AppColors.WHITE),
             ),
           ),
         ],

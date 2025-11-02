@@ -3,7 +3,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:time_tracking/modules/time_tracking/view/widgets/approve_button.dart';
 import 'package:time_tracking/modules/time_tracking/view/widgets/info_widget.dart';
 import 'package:time_tracking/modules/time_tracking/view/widgets/reject_button.dart';
-import 'package:time_tracking/utlis/colors.dart';
 
 class RequestCard extends StatelessWidget {
   const RequestCard({
@@ -38,11 +37,11 @@ class RequestCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.WHITE,
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: AppColors.BLACK.withValues(alpha: 0.05),
+            color: Theme.of(context).shadowColor.withValues(alpha: 0.05),
             blurRadius: 4,
             offset: const Offset(2, 2),
           ),
@@ -59,7 +58,7 @@ class RequestCard extends StatelessWidget {
                   vertical: 6,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.GAINSBORO_GREY,
+                  color: Theme.of(context).colorScheme.surfaceVariant,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: SvgPicture.asset("assets/icons/note.svg"),
@@ -67,9 +66,9 @@ class RequestCard extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 "Request Type: ",
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(color: AppColors.DARK_GREY),
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
               ),
               Text(type, style: Theme.of(context).textTheme.titleMedium),
             ],
@@ -82,9 +81,9 @@ class RequestCard extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 'Requested by:',
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(color: AppColors.DARK_GREY),
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
               ),
               const SizedBox(width: 8),
               const CircleAvatar(
@@ -143,7 +142,6 @@ class RequestCard extends StatelessWidget {
                 ),
                 SizedBox(width: 16),
                 Expanded(child: ApproveButton(onPressed: onApprovePressed!)),
-              
               ],
             ),
           if (state == 'Approved')

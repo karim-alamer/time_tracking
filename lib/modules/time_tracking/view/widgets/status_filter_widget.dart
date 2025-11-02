@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:time_tracking/utlis/colors.dart';
 
 class StatusFilterWidget extends StatelessWidget {
   const StatusFilterWidget({
@@ -22,14 +21,14 @@ class StatusFilterWidget extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
           decoration: BoxDecoration(
-            color: isSelected ? AppColors.GREY : AppColors.WHITE,
+            color: isSelected
+                ? Theme.of(context).colorScheme.primaryContainer
+                : Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(8),
           ),
           child: Text(
             count.toString(),
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-              color: isSelected ? AppColors.BLACK : AppColors.DARK_GREY,
-            ),
+            style: Theme.of(context).textTheme.headlineSmall,
           ),
         ),
         const SizedBox(width: 6),

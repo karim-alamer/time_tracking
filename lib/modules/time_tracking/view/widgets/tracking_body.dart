@@ -10,7 +10,6 @@ import 'package:time_tracking/modules/time_tracking/view/widgets/status_filter_w
 import 'package:time_tracking/utlis/colors.dart';
 import 'package:time_tracking/utlis/widgets/on_loading_widget.dart';
 
-
 class TrackingBody extends StatelessWidget {
   const TrackingBody({super.key});
 
@@ -104,7 +103,7 @@ class TrackingBody extends StatelessWidget {
                         ),
                       ),
                       filled: true,
-                      fillColor: AppColors.WHITE,
+                      fillColor: Theme.of(context).cardColor,
                       contentPadding: const EdgeInsets.symmetric(vertical: 12),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -119,11 +118,13 @@ class TrackingBody extends StatelessWidget {
                   child: ElevatedButton(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.WHITE,
-                      foregroundColor: AppColors.WHITE,
+                      backgroundColor: Theme.of(context).cardColor,
+                      foregroundColor: Theme.of(context).colorScheme.onSurface,
                       fixedSize: const Size(50, 50),
                       elevation: 4,
-                      shadowColor: AppColors.BLACK.withValues(alpha: 0.1),
+                      shadowColor: Theme.of(
+                        context,
+                      ).shadowColor.withOpacity(0.1),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -161,7 +162,7 @@ class TrackingBody extends StatelessWidget {
                           crossAxisCount: state.crossAxisCount,
                           crossAxisSpacing: 16,
                           mainAxisSpacing: 16,
-                          childAspectRatio: 1.2,
+                          childAspectRatio: 1.09,
                         ),
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),

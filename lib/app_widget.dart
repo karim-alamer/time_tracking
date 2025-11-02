@@ -19,7 +19,9 @@ class AppWidget extends StatelessWidget {
       },
       child: MaterialApp(
         title: 'Tracking Time',
-        theme: AppTheme.lightTheme,
+        theme: MediaQuery.of(context).platformBrightness == Brightness.light
+            ? AppTheme.lightTheme
+            : AppTheme.darkTheme,
         darkTheme: AppTheme.darkTheme,
         themeMode: ThemeMode.system,
         home: const TrackingView(),

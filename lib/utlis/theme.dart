@@ -19,6 +19,7 @@ class AppTheme {
       ),
     ),
     scaffoldBackgroundColor: AppColors.LIGHT_GREY,
+    cardTheme: CardThemeData(color: AppColors.WHITE),
     textTheme: TextTheme(
       displayLarge: TextStyle(fontSize: 57, color: AppColors.BLACK),
       displayMedium: TextStyle(fontSize: 45, color: AppColors.BLACK),
@@ -39,7 +40,6 @@ class AppTheme {
   );
 
   // Dark Theme
-
   static ThemeData darkTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,
@@ -51,7 +51,7 @@ class AppTheme {
     appBarTheme: AppBarTheme(
       centerTitle: false,
       elevation: 0,
-      backgroundColor: AppColors.DARK_GREY, // darker than LIGHT_GREY
+      backgroundColor: AppColors.DARK_GREY,
       titleTextStyle: TextStyle(
         color: AppColors.WHITE,
         fontSize: 28,
@@ -59,6 +59,7 @@ class AppTheme {
       ),
     ),
     scaffoldBackgroundColor: AppColors.DARK_GREY,
+    cardTheme: CardThemeData(color: AppColors.BLACK),
     textTheme: TextTheme(
       displayLarge: TextStyle(fontSize: 57, color: AppColors.WHITE),
       displayMedium: TextStyle(fontSize: 45, color: AppColors.WHITE),

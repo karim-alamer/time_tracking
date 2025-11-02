@@ -12,7 +12,7 @@ class SuccessDialog extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(40),
         decoration: BoxDecoration(
-          color: AppColors.WHITE,
+          color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(20),
         ),
         child: Column(
@@ -41,9 +41,7 @@ class SuccessDialog extends StatelessWidget {
             Text(
               'You Successfully Approved This Request',
               textAlign: TextAlign.center,
-              style: Theme.of(
-                context,
-              ).textTheme.bodyLarge?.copyWith(color: AppColors.DARK_GREY),
+              style: Theme.of(context).textTheme.bodyLarge,
             ),
           ],
         ),
